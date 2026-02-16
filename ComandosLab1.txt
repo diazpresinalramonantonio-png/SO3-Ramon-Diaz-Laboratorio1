@@ -1,0 +1,27 @@
+cd
+cd ..
+ls
+ls -l
+cat
+vi
+nano
+mkdir
+rm -r
+sudo
+su
+ip add
+sudo nmcli connection add type ethernet \
+con-name \
+ifname \
+ipv4.method auto \
+autoconnect yes
+nmcli device status
+sudo nmcli connection delete
+nmtuil
+useradd
+sudo passwd
+sudo userdel -r
+sudo groupadd
+sudo groupdel -r
+sudo usermod -aG
+
