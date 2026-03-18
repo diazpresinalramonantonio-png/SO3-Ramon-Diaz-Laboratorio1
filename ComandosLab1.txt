@@ -1,27 +1,59 @@
-cd
-cd ..
-ls
-ls -l
-cat
-vi
-nano
-mkdir
-rm -r
-sudo
-su
-ip add
-sudo nmcli connection add type ethernet \
-con-name \
-ifname \
-ipv4.method auto \
-autoconnect yes
-nmcli device status
-sudo nmcli connection delete
-nmtuil
-useradd
-sudo passwd
-sudo userdel -r
-sudo groupadd
-sudo groupdel -r
-sudo usermod -aG
+***************************************************************************************************************************************************************************************************************
+Práctica 2: Configuración de Red
+***************************************************************************************************************************************************************************************************************
+1. NetworkManager (nmcli)
+nmcli device status: Muestra el estado de todas las interfaces de red.
+
+nmcli connection show: Lista las conexiones configuradas en el sistema.
+
+sudo nmcli connection modify enp1s0 ipv4.method auto: Configura la interfaz para obtener IP automáticamente vía DHCP.
+
+sudo nmcli connection modify enp1s0 ipv4.addresses 192.168.1.50/24 ipv4.gateway 192.168.1.1 ipv4.method manual: Asigna una IP estática, máscara y puerta de enlace manualmente.
+
+sudo nmcli connection modify enp1s0 ipv4.dns "8.8.8.8 8.8.4.4": Establece los DNS de Google.
+
+sudo nmcli connection up enp1s0: Aplica y activa los cambios en la interfaz.
+
+ip a: Muestra las direcciones IP asignadas actualmente para verificar la configuración.
+2. Archivos de Configuración (Keyfiles)
+ls /etc/NetworkManager/system-connections/: Lista los archivos donde Rocky 9 guarda la configuración de red.
+
+sudo vi /etc/NetworkManager/system-connections/enp1s0.nmconnection: Abre el editor para modificar manualmente los parámetros de red.
+
+sudo nmcli connection load [archivo]: Recarga la configuración desde el archivo modificado.
+*******************************************************************************************************************************************************************************************************************
+Práctica 3: Gestión de Usuarios y Grupos
+*******************************************************************************************************************************************************************************************************************
+sudo groupadd guest: Crea un nuevo grupo llamado guest.
+
+sudo adduser ramon: Crea un nuevo usuario con tu nombre.
+
+sudo usermod -aG wheel ramon: Agrega al usuario al grupo wheel (equivalente a sudoers en Rocky) para permisos de administración.
+
+sudo adduser invitado: Crea un usuario para pruebas.
+
+sudo usermod -aG guest invitado: Agrega el usuario al grupo guest.
+
+sudo userdel -r invitado: Elimina al usuario y su directorio personal (-r).
+
+sudo groupdel guest: Elimina el grupo especificado del sistema.
+***************************************************************************************************************************************************************************************************************
+Práctica 4: Gestión de Permisos de Archivos
+***************************************************************************************************************************************************************************************************************
+mkdir materia: Crea el directorio solicitado.
+
+touch materia/estudiante.txt: Crea un archivo vacío llamado estudiante.txt.
+
+vi materia/estudiante.txt: Abre el editor de texto para ingresar nombre y matrícula.
+
+chmod 700 materia/estudiante.txt: Asigna control total (rwx) solo al propietario; el grupo y otros no tienen acceso.
+
+chmod 070 materia/estudiante.txt: Asigna control total solo al grupo propietario; el dueño y otros pierden acceso.
+
+mkdir materia2: Crea una segunda carpeta para el respaldo.
+
+cp materia/estudiante.txt materia2/: Realiza una copia del archivo en la nueva carpeta.
+
+rm -rf materia: Elimina la carpeta y su contenido de forma recursiva (-r) y forzada (-f).
+
 
